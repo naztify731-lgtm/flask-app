@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobMatch API - Disability Employment Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #4cc9f0;
+            --success-color: #4ade80;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-bg: #f8fafc;
+            --dark-text: #1e293b;
+            --light-text: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .guest-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: var(--accent-color);
+        }
+
+        .logo h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .login-btn {
+            background: white;
+            color: var(--primary-color);
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.9), rgba(58, 12, 163, 0.9)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--light-text);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--light-bg);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            color: var(--primary-color);
+        }
+
+        .feature-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+        }
+
+        .feature-card p {
+            color: var(--light-text);
+            font-size: 16px;
+        }
+
+        /* Job Preview Section */
+        .jobs-section {
+            padding: 100px 20px;
+            background: var(--light-bg);
+        }
+
+        .jobs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .job-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .job-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .job-type {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .job-company {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .job-description {
+            color: var(--light-text);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: var(--light-bg);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--light-text);
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .job-salary {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .steps-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .step {
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-subtitle {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .guest-footer {
+            background: var(--dark-text);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* Modal for Login */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .modal-footer {
+            padding: 20px 30px;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* QR Code Section */
+        .qr-section {
+            padding: 80px 20px;
+            background: var(--light-bg);
+            text-align: center;
+        }
+
+        .qr-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .qr-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .qr-code i {
+            font-size: 80px;
+            color: var(--primary-color);
+        }
+
+        /* Accessibility Features */
+        .accessibility-features {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .features-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: var(--light-bg);
+            border-radius: 10px;
+        }
+
+        .feature-item i {
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .hero-stats {
+                gap: 20px;
+            }
+
+            .stat-number {
+                font-size: 32px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .steps-container {
+                flex-direction: column;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 28px;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .feature-card {
+                padding: 30px 20px;
+            }
+
+            .job-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Guest Header -->
+    <header class="guest-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <h1>JobMatch OKU</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#jobs">Jobs</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#accessibility">Accessibility</a>
+                <a href="#" class="login-btn" onclick="openLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-container">
+            <h1 class="hero-title">Empowering Disability Employment in Malaysia</h1>
+            <p class="hero-subtitle">
+                Connect OKU job seekers with inclusive employers. Our platform matches skills with accessible workplaces using advanced AI technology.
+            </p>
+            <div class="cta-buttons">
+                <a href="#jobs" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Browse Jobs
+                </a>
+                <button class="btn btn-secondary" onclick="openLoginModal()">
+                    <i class="fas fa-user-plus"></i> Get Started
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">1,247+</div>
+                    <div class="stat-label">Successful Matches</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">543+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">289+</div>
+                    <div class="stat-label">Available Jobs</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <h2 class="section-title">Why Choose JobMatch OKU?</h2>
+        <p class="section-subtitle">Designed specifically for Persons with Disabilities in Malaysia</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <h3>QR Code Registration</h3>
+                <p>Scan your OKU card QR code for instant registration and profile creation</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>Smart AI Matching</h3>
+                <p>Intelligent algorithm matches your skills with suitable and accessible jobs</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-universal-access"></i>
+                </div>
+                <h3>Accessibility First</h3>
+                <p>Filter jobs by specific accessibility features you require</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-file-upload"></i>
+                </div>
+                <h3>Easy Document Upload</h3>
+                <p>Upload OKU card, IC, and resume directly from your device</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Preview Section -->
+    <section id="jobs" class="jobs-section">
+        <div class="jobs-container">
+            <h2 class="section-title">Latest Job Opportunities</h2>
+            <p class="section-subtitle">Browse accessible jobs from inclusive employers</p>
+            
+            <div class="jobs-grid">
+                <!-- Job Card 1 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Accessibility Tester</h3>
+                        <span class="job-type">Full-time</span>
+                    </div>
+                    <p class="job-company">Telekom Malaysia Berhad</p>
+                    <p class="job-description">Test digital products for WCAG 2.1 compliance. Screen reader expertise required.</p>
+                    <div class="job-tags">
+                        <span class="tag">Kuala Lumpur</span>
+                        <span class="tag">MYFutureJobs</span>
+                        <span class="tag">Screen Reader</span>
+                    </div>
+                    <div class="job-footer">
+                        <div class="job-salary">RM 4,500 - 6,500/month</div>
+                        <button class="btn btn-secondary" style="padding: 8px 20px;" onclick="openLoginModal()">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Job Card 2 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Sign Language Moderator</h3>
+                        <span class="job-type">Full-time</span>
+                    </div>
+                    <p class="job-company">TikTok Malaysia</p>
+                    <p class="job-description">Moderate content requiring BIM (Malaysian Sign Language) proficiency.</p>
+                    <div class="job-tags">
+                        <span class="tag">Selangor</span>
+                        <span class="tag">Content Moderation</span>
+                        <span class="tag">BIM Required</span>
+                    </div>
+                    <div class="job-footer">
+                        <div class="job-salary">RM 3,800 - 5,200/month</div>
+                        <button class="btn btn-secondary" style="padding: 8px 20px;" onclick="openLoginModal()">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Job Card 3 -->
+                <div class="job-card">
+                    <div class="job-header">
+                        <h3 class="job-title">Software Developer</h3>
+                        <span class="job-type">Remote</span>
+                    </div>
+                    <p class="job-company">Grab Malaysia</p>
+                    <p class="job-description">Develop accessible mobile applications with flexible remote work options.</p>
+                    <div class="job-tags">
+                        <span class="tag">Remote</span>
+                        <span class="tag">Mobile Development</span>
+                        <span class="tag">Accessibility</span>
+                    </div>
+                    <div class="job-footer">
+                        <div class="job-salary">RM 6,000 - 8,500/month</div>
+                        <button class="btn btn-secondary" style="padding: 8px 20px;" onclick="openLoginModal()">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-primary" onclick="openLoginModal()">
+                    <i class="fas fa-user-lock"></i> Login to See More Jobs
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Get started in 4 simple steps</p>
+        
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Register</h3>
+                <p>Scan your OKU card QR code or register manually</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Complete Profile</h3>
+                <p>Add your skills, experience, and accessibility needs</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Matched</h3>
+                <p>Our AI matches you with suitable jobs</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Apply</h3>
+                <p>Apply directly to matched jobs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QR Code Section -->
+    <section class="qr-section">
+        <div class="qr-container">
+            <h3 class="qr-title">Fast Registration with QR Code</h3>
+            <p>Scan your OKU card QR code for instant registration. No need to fill lengthy forms!</p>
+            <div class="qr-code">
+                <i class="fas fa-qrcode"></i>
+            </div>
+            <p style="color: var(--light-text); font-size: 14px; margin-top: 15px;">
+                Simply scan the QR code on your OKU card to auto-fill your information
+            </p>
+        </div>
+    </section>
+
+    <!-- Accessibility Features -->
+    <section id="accessibility" class="accessibility-features">
+        <h2 class="section-title">Accessibility Features</h2>
+        <p class="section-subtitle">Our platform is designed for everyone</p>
+        
+        <div class="features-list">
+            <div class="feature-item">
+                <i class="fas fa-eye"></i>
+                <div>
+                    <h4>Screen Reader Compatible</h4>
+                    <p>Full support for JAWS, NVDA, and VoiceOver</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-assistive-listening-systems"></i>
+                <div>
+                    <h4>Hearing Impaired Support</h4>
+                    <p>Video content with captions and transcripts</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-wheelchair"></i>
+                <div>
+                    <h4>Motor Impairment Support</h4>
+                    <p>Keyboard navigation and voice commands</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-palette"></i>
+                <div>
+                    <h4>Visual Customization</h4>
+                    <p>Adjust colors, fonts, and contrast</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2 class="cta-title">Ready to Find Your Perfect Job?</h2>
+            <p class="cta-subtitle">Join hundreds of OKU individuals who found meaningful employment through our platform</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="openLoginModal()">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <button class="btn btn-secondary" onclick="openLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="guest-footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>JobMatch OKU</h3>
+                <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px;">
+                    Empowering Persons with Disabilities through inclusive employment opportunities in Malaysia.
+                </p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#jobs">Job Listings</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#accessibility">Accessibility</a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <div class="footer-links">
+                    <a href="#" onclick="showComingSoon('FAQ')">FAQ</a>
+                    <a href="#" onclick="showComingSoon('Privacy Policy')">Privacy Policy</a>
+                    <a href="#" onclick="showComingSoon('Terms of Service')">Terms of Service</a>
+                    <a href="#" onclick="showComingSoon('Accessibility Statement')">Accessibility Statement</a>
+                    <a href="#" onclick="showComingSoon('Contact Us')">Contact Us</a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Partners</h3>
+                <div class="footer-links">
+                    <a href="#" onclick="showComingSoon('JKM')">JKM Malaysia</a>
+                    <a href="#" onclick="showComingSoon('SOCSO')">SOCSO</a>
+                    <a href="#" onclick="showComingSoon('MYFutureJobs')">MYFutureJobs</a>
+                    <a href="#" onclick="showComingSoon('Employers')">Inclusive Employers</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>JobMatch OKU &copy; 2025 | TTS3424 IT Project | Empowering Disability Employment in Malaysia</p>
+            <p style="margin-top: 10px; font-size: 12px;">This platform complies with Malaysian Persons with Disabilities Act 2008</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-sign-in-alt"></i> Login to JobMatch OKU</h3>
+                <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+            </div>
+<!-- In guest.html, replace the modal-body content with this -->
+<div class="modal-body">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <div class="feature-icon" style="margin-bottom: 20px;">
+            <i class="fas fa-hands-helping"></i>
+        </div>
+        <p style="color: var(--light-text);">Welcome back to your disability employment portal</p>
+    </div>
+    
+    <form id="loginForm" action="login.php" method="POST">
+        <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" name="email" id="loginEmail" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" name="password" id="loginPassword" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 25px;">
+        <p style="color: var(--light-text);">New to JobMatch OKU?</p>
+        <button class="btn btn-secondary" style="width: 100%;" onclick="showRegisterOptions()">
+            <i class="fas fa-user-plus"></i> Create New Account
+        </button>
+    </div>
+</div>
+
+    <!-- Register Options Modal -->
+    <div id="registerModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Create Account</h3>
+                <button class="modal-close" onclick="closeRegisterModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <p style="color: var(--light-text);">Choose your registration method</p>
+                </div>
+                
+                <div style="display: grid; gap: 15px; margin-bottom: 30px;">
+                    <button class="btn btn-primary" style="justify-content: center; text-align: left;" onclick="showComingSoon('QR Registration')">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <i class="fas fa-qrcode" style="font-size: 24px;"></i>
+                            <div style="text-align: left;">
+                                <div style="font-weight: 600;">Scan OKU Card QR Code</div>
+                                <div style="font-size: 14px; opacity: 0.9;">Fastest method - auto-fills your information</div>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="btn btn-secondary" style="justify-content: center; text-align: left;" onclick="showComingSoon('Manual Registration')">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <i class="fas fa-keyboard" style="font-size: 24px;"></i>
+                            <div style="text-align: left;">
+                                <div style="font-weight: 600;">Manual Registration</div>
+                                <div style="font-size: 14px; opacity: 0.9;">Fill in your details manually</div>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+                
+                <div style="text-align: center; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                    <p style="color: var(--light-text);">Already have an account?</p>
+                    <button class="btn btn-secondary" onclick="switchToLogin()">
+                        <i class="fas fa-sign-in-alt"></i> Back to Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Guest Interface JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Login form submission
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    handleLogin();
+                });
+            }
+            
+            // Demo login credentials
+            console.log('Demo Login Credentials:');
+            console.log('Admin: admin@jobmatch.com / password123');
+            console.log('Job Seeker: ahmad@email.com / password123');
+            console.log('Employer: hr@company.com / password123');
+        });
+        
+        // Open login modal
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close login modal
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('registerModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Show register options
+        function showRegisterOptions() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('registerModal').style.display = 'flex';
+        }
+        
+        // Switch back to login
+        function switchToLogin() {
+            document.getElementById('registerModal').style.display = 'none';
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        
+        // Handle login
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                alert('Please enter both email/IC and password');
+                return;
+            }
+            
+            // Show loading
+            const submitBtn = document.querySelector('#loginForm button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // In real app, this would be an API call
+                // For demo, simulate successful login
+                if (password.includes('123')) {
+                    alert('Login successful! Redirecting to dashboard...\n\nIn a real application, you would be redirected to the full dashboard interface.');
+                    
+                    // Close modal
+                    closeLoginModal();
+                    
+                    // Reset form
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // In real app, redirect to dashboard
+                    // window.location.href = 'dashboard.html';
+                    
+                    // For demo, show success message
+                    showSuccessMessage();
+                } else {
+                    alert('Login failed. Please check your credentials.\n\nDemo passwords contain "123"');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            }, 1500);
+        }
+        
+        // Show success message
+        function showSuccessMessage() {
+            const message = document.createElement('div');
+            message.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: var(--success-color);
+                color: white;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: var(--shadow);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            message.innerHTML = `
+                <i class="fas fa-check-circle" style="font-size: 24px;"></i>
+                <div>
+                    <strong>Login Successful!</strong>
+                    <p style="margin-top: 5px; font-size: 14px;">Redirecting to dashboard...</p>
+                </div>
+            `;
+            
+            document.body.appendChild(message);
+            
+            // Remove message after 3 seconds
+            setTimeout(() => {
+                message.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (message.parentNode) {
+                        message.parentNode.removeChild(message);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        // Show coming soon message
+        function showComingSoon(feature) {
+            alert(`${feature} feature is coming soon!\n\nIn the full application, this feature will be available.`);
+        }
+        
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Make functions available globally
+        window.openLoginModal = openLoginModal;
+        window.closeLoginModal = closeLoginModal;
+        window.showComingSoon = showComingSoon;
+        window.showRegisterOptions = showRegisterOptions;
+        window.switchToLogin = switchToLogin;
+    </script>
+</body>
+</html>

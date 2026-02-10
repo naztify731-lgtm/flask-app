@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disabled Job Matching API - Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #4cc9f0;
+            --success-color: #4ade80;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --light-bg: #f8fafc;
+            --dark-text: #1e293b;
+            --light-text: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .registration-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 700px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: white;
+        }
+
+        /* Left Side - Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo i {
+            font-size: 40px;
+            color: var(--accent-color);
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .welcome-content p {
+            font-size: 18px;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 40px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .features-list i {
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Right Side - Forms Section */
+        .forms-section {
+            padding: 60px 40px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .forms-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .form-tab {
+            padding: 12px 30px;
+            background: none;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--light-text);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .form-tab:hover {
+            color: var(--primary-color);
+        }
+
+        .form-tab.active {
+            color: var(--primary-color);
+            background: var(--light-bg);
+        }
+
+        .form-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .form-content {
+            display: none;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .form-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .form-content::-webkit-scrollbar-track {
+            background: var(--light-bg);
+            border-radius: 4px;
+        }
+
+        .form-content::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-title {
+            font-size: 24px;
+            color: var(--dark-text);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* User Type Selection */
+        .user-type-selection {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .user-type-selection {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .user-type-btn {
+            padding: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-type-btn:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .user-type-btn.active {
+            border-color: var(--primary-color);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .user-type-btn i {
+            font-size: 32px;
+            color: var(--primary-color);
+        }
+
+        .user-type-btn span {
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .user-type-btn p {
+            font-size: 14px;
+            color: var(--light-text);
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .form-label .required {
+            color: var(--danger-color);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--danger-color);
+        }
+
+        .error-message {
+            color: var(--danger-color);
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--light-text);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* Upload Area Styles */
+        .upload-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--light-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .upload-area.has-file {
+            border-color: var(--success-color);
+            background: rgba(74, 222, 128, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .upload-area.has-file i {
+            color: var(--success-color);
+        }
+
+        .upload-area h4 {
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+
+        .upload-area p {
+            color: var(--light-text);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .file-name {
+            font-size: 14px;
+            color: var(--success-color);
+            margin-top: 10px;
+            word-break: break-all;
+        }
+
+        .file-size {
+            font-size: 12px;
+            color: var(--light-text);
+            margin-top: 5px;
+        }
+
+        .file-preview {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 2px solid var(--border-color);
+            display: none;
+        }
+
+        .file-preview.visible {
+            display: block;
+        }
+
+        .remove-file {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .remove-file.visible {
+            display: inline-block;
+        }
+
+        .upload-requirements {
+            background: var(--light-bg);
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .upload-requirements h5 {
+            color: var(--dark-text);
+            margin-bottom: 10px;
+        }
+
+        .upload-requirements ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .upload-requirements li {
+            color: var(--light-text);
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .upload-requirements li i {
+            color: var(--primary-color);
+            font-size: 12px;
+        }
+
+        /* Form Sections */
+        .form-section {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--light-bg);
+            color: var(--dark-text);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-guest {
+            background: linear-gradient(135deg, var(--accent-color), #3a86ff);
+            color: white;
+        }
+
+        .btn-guest:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(76, 201, 240, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: rgba(74, 222, 128, 0.1);
+            color: var(--success-color);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: var(--light-text);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Login Link */
+        .login-link {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--light-text);
+        }
+
+        .login-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: var(--light-text);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .divider span {
+            padding: 0 20px;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .registration-container {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+
+            .welcome-section {
+                padding: 40px 30px;
+            }
+
+            .forms-section {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .user-type-selection {
+                grid-template-columns: 1fr;
+            }
+
+            .forms-tabs {
+                flex-wrap: wrap;
+            }
+
+            .form-tab {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+
+            .welcome-content h2 {
+                font-size: 28px;
+            }
+
+            .upload-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-container">
+        <!-- Left Side - Welcome Section -->
+        <div class="welcome-section">
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i>
+                <h1>JobMatch API</h1>
+            </div>
+            
+            <div class="welcome-content">
+                <h2>Join Our Inclusive Community</h2>
+                <p>Create your account to access job opportunities or find talented candidates. We're committed to making employment accessible for everyone.</p>
+                
+                <ul class="features-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Easy registration with multiple user types</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Secure document upload and storage</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Accessibility-focused profile setup</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Real-time application tracking</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Dedicated support for all users</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Side - Registration Forms -->
+        <div class="forms-section">
+            <h2 class="form-title"><i class="fas fa-user-plus"></i> Create New Account</h2>
+            
+            <!-- Alert Messages -->
+            <div id="registerAlert" class="alert" style="display: none;"></div>
+            
+            <!-- User Type Selection -->
+            <div class="user-type-selection">
+                <div class="user-type-btn active" data-user-type="user">
+                    <i class="fas fa-user"></i>
+                    <span>User</span>
+                    <p>General user account</p>
+                </div>
+                <div class="user-type-btn" data-user-type="employee">
+                    <i class="fas fa-building"></i>
+                    <span>Employee</span>
+                    <p>Employee account</p>
+                </div>
+                <div class="user-type-btn" data-user-type="admin">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Admin</span>
+                    <p>System administration</p>
+                </div>
+            </div>
+
+            <!-- User Registration Form -->
+            <div id="userForm" class="form-content active">
+                <form id="userRegistrationForm" onsubmit="event.preventDefault(); submitForm('user'); return false;">
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-id-card"></i> Personal Information</h3>
+
+                        <div class="form-group">
+                            <label class="form-label">Full Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="jsName" placeholder="Enter your full name" required>
+                            <div class="error-message" id="jsNameError">Please enter your full name</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address <span class="required">*</span></label>
+                            <input type="email" class="form-input" id="jsEmail" placeholder="Enter your email address" required>
+                            <div class="error-message" id="jsEmailError">Please enter a valid email address</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">IC Number <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="jsIC" placeholder="e.g., 901231-01-1234" required>
+                            <div class="error-message" id="jsICError">Please enter a valid IC number</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone Number <span class="required">*</span></label>
+                            <input type="tel" class="form-input" id="jsPhone" placeholder="e.g., 012-3456789" required>
+                            <div class="error-message" id="jsPhoneError">Please enter a valid phone number</div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-universal-access"></i> Disability Information</h3>
+
+                        <div class="form-group">
+                            <label class="form-label">Disability Type <span class="required">*</span></label>
+                            <select class="form-input" id="jsDisability" required>
+                                <option value="">Select disability type</option>
+                                <option value="visual">Visual Impairment</option>
+                                <option value="hearing">Hearing Impairment</option>
+                                <option value="mobility">Mobility Impairment</option>
+                                <option value="cognitive">Cognitive Disability</option>
+                                <option value="autism">Autism Spectrum</option>
+                                <option value="multiple">Multiple Disabilities</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="error-message" id="jsDisabilityError">Please select a disability type</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Disability Certificate Number (Optional)</label>
+                            <input type="text" class="form-input" id="jsCertNo" placeholder="If applicable">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Special Accommodations Needed</label>
+                            <textarea class="form-input" id="jsAccommodations" placeholder="Describe any special accommodations you might need" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-file-upload"></i> Document Upload</h3>
+
+                        <div class="upload-requirements">
+                            <h5><i class="fas fa-info-circle"></i> Upload Requirements:</h5>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Profile photo (Max 5MB, JPG/PNG)</li>
+                                <li><i class="fas fa-check"></i> Resume/CV (Max 10MB, PDF/DOC/DOCX)</li>
+                                <li><i class="fas fa-check"></i> Disability certificate (Optional)</li>
+                            </ul>
+                        </div>
+
+                        <div class="upload-container">
+                            <!-- Profile Photo Upload -->
+                            <div class="upload-area" id="jsProfileUpload">
+                                <i class="fas fa-user-circle"></i>
+                                <h4>Profile Photo</h4>
+                                <p>Click to upload profile picture</p>
+                                <p class="file-name" id="jsProfileName"></p>
+                                <p class="file-size" id="jsProfileSize"></p>
+                                <img class="file-preview" id="jsProfilePreview" alt="Profile Preview">
+                                <button type="button" class="remove-file" id="jsProfileRemove">Remove</button>
+                                <input type="file" id="jsProfileInput" accept=".jpg,.jpeg,.png" style="display: none;">
+                            </div>
+
+                            <!-- Resume Upload -->
+                            <div class="upload-area" id="jsResumeUpload">
+                                <i class="fas fa-file-alt"></i>
+                                <h4>Resume/CV</h4>
+                                <p>Click to upload resume</p>
+                                <p class="file-name" id="jsResumeName"></p>
+                                <p class="file-size" id="jsResumeSize"></p>
+                                <button type="button" class="remove-file" id="jsResumeRemove">Remove</button>
+                                <input type="file" id="jsResumeInput" accept=".pdf,.doc,.docx" style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-lock"></i> Account Security</h3>
+
+                        <div class="form-group">
+                            <label class="form-label">Password <span class="required">*</span></label>
+                            <div class="password-container">
+                                <input type="password" class="form-input" id="jsPassword" placeholder="Create a strong password" required>
+                                <button type="button" class="password-toggle" id="jsPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="jsPasswordError">Password must be at least 8 characters</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password <span class="required">*</span></label>
+                            <div class="password-container">
+                                <input type="password" class="form-input" id="jsConfirmPassword" placeholder="Confirm your password" required>
+                                <button type="button" class="password-toggle" id="jsConfirmPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="jsConfirmPasswordError">Passwords do not match</div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" onclick="submitForm('user')">
+                        <i class="fas fa-user-plus"></i> Create User Account
+                    </button>
+                </form>
+
+                <div class="login-link">
+                    Already have an account? <a href="#" id="showLoginLink">Login here</a>
+                </div>
+            </div>
+
+            <!-- Employer Registration Form -->
+            <div id="employerForm" class="form-content">
+                <form id="employerRegistrationForm">
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-building"></i> Company Information</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Company Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="empCompanyName" placeholder="Enter company name" required>
+                            <div class="error-message" id="empCompanyNameError">Please enter company name</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Contact Person Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="empContactName" placeholder="Enter contact person name" required>
+                            <div class="error-message" id="empContactNameError">Please enter contact person name</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address <span class="required">*</span></label>
+                            <input type="email" class="form-input" id="empEmail" placeholder="Enter company email" required>
+                            <div class="error-message" id="empEmailError">Please enter a valid email address</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone Number <span class="required">*</span></label>
+                            <input type="tel" class="form-input" id="empPhone" placeholder="e.g., 03-12345678" required>
+                            <div class="error-message" id="empPhoneError">Please enter a valid phone number</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Company Registration Number (SSM) <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="empSSM" placeholder="e.g., 1234567-X" required>
+                            <div class="error-message" id="empSSMError">Please enter valid SSM number</div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-file-upload"></i> Document Upload</h3>
+                        
+                        <div class="upload-requirements">
+                            <h5><i class="fas fa-info-circle"></i> Upload Requirements:</h5>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Company logo (Max 5MB, JPG/PNG)</li>
+                                <li><i class="fas fa-check"></i> SSM Certificate (Max 10MB, PDF/JPG/PNG)</li>
+                                <li><i class="fas fa-check"></i> Business registration proof</li>
+                            </ul>
+                        </div>
+
+                        <div class="upload-container">
+                            <!-- Company Logo Upload -->
+                            <div class="upload-area" id="empLogoUpload">
+                                <i class="fas fa-image"></i>
+                                <h4>Company Logo</h4>
+                                <p>Click to upload company logo</p>
+                                <p class="file-name" id="empLogoName"></p>
+                                <p class="file-size" id="empLogoSize"></p>
+                                <img class="file-preview" id="empLogoPreview" alt="Logo Preview">
+                                <button type="button" class="remove-file" id="empLogoRemove">Remove</button>
+                                <input type="file" id="empLogoInput" accept=".jpg,.jpeg,.png" style="display: none;">
+                            </div>
+
+                            <!-- SSM Certificate Upload -->
+                            <div class="upload-area" id="empSSMUpload">
+                                <i class="fas fa-file-contract"></i>
+                                <h4>SSM Certificate</h4>
+                                <p>Click to upload SSM certificate</p>
+                                <p class="file-name" id="empSSMName"></p>
+                                <p class="file-size" id="empSSMSize"></p>
+                                <button type="button" class="remove-file" id="empSSMRemove">Remove</button>
+                                <input type="file" id="empSSMInput" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-lock"></i> Account Security</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Password <span class="required">*</span></label>
+                            <div class="password-container">
+                                <input type="password" class="form-input" id="empPassword" placeholder="Create a strong password" required>
+                                <button type="button" class="password-toggle" id="empPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="empPasswordError">Password must be at least 8 characters</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password <span class="required">*</span></label>
+                            <div class="password-container">
+                                <input type="password" class="form-input" id="empConfirmPassword" placeholder="Confirm your password" required>
+                                <button type="button" class="password-toggle" id="empConfirmPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="empConfirmPasswordError">Passwords do not match</div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" onclick="submitForm('employer')">
+                        <i class="fas fa-building"></i> Create Employer Account
+                    </button>
+                </form>
+
+                <div class="login-link">
+                    Already have an account? <a href="#" id="showLoginLink2">Login here</a>
+                </div>
+            </div>
+
+            <!-- Admin Registration Form -->
+            <div id="adminForm" class="form-content">
+                <form id="adminRegistrationForm">
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-user-shield"></i> Administrator Information</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Full Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="adminName" placeholder="Enter your full name" required>
+                            <div class="error-message" id="adminNameError">Please enter your full name</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address <span class="required">*</span></label>
+                            <input type="email" class="form-input" id="adminEmail" placeholder="Enter your email address" required>
+                            <div class="error-message" id="adminEmailError">Please enter a valid email address</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">IC Number <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="adminIC" placeholder="e.g., 901231-01-1234" required>
+                            <div class="error-message" id="adminICError">Please enter a valid IC number</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone Number <span class="required">*</span></label>
+                            <input type="tel" class="form-input" id="adminPhone" placeholder="e.g., 012-3456789" required>
+                            <div class="error-message" id="adminPhoneError">Please enter a valid phone number</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Department <span class="required">*</span></label>
+                            <select class="form-input" id="adminDepartment" required>
+                                <option value="">Select department</option>
+                                <option value="human_resources">Human Resources</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="management">Management</option>
+                                <option value="compliance">Compliance</option>
+                                <option value="support">User Support</option>
+                            </select>
+                            <div class="error-message" id="adminDepartmentError">Please select a department</div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-file-upload"></i> Document Upload</h3>
+                        
+                        <div class="upload-requirements">
+                            <h5><i class="fas fa-info-circle"></i> Upload Requirements:</h5>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Profile photo (Max 5MB, JPG/PNG)</li>
+                                <li><i class="fas fa-check"></i> Identification proof (Max 10MB, PDF/JPG/PNG)</li>
+                                <li><i class="fas fa-check"></i> Authorization letter (Optional)</li>
+                            </ul>
+                        </div>
+
+                        <div class="upload-container">
+                            <!-- Profile Photo Upload -->
+                            <div class="upload-area" id="adminProfileUpload">
+                                <i class="fas fa-user-circle"></i>
+                                <h4>Profile Photo</h4>
+                                <p>Click to upload profile picture</p>
+                                <p class="file-name" id="adminProfileName"></p>
+                                <p class="file-size" id="adminProfileSize"></p>
+                                <img class="file-preview" id="adminProfilePreview" alt="Profile Preview">
+                                <button type="button" class="remove-file" id="adminProfileRemove">Remove</button>
+                                <input type="file" id="adminProfileInput" accept=".jpg,.jpeg,.png" style="display: none;">
+                            </div>
+
+                            <!-- ID Proof Upload -->
+                            <div class="upload-area" id="adminIDUpload">
+                                <i class="fas fa-id-card"></i>
+                                <h4>ID Proof</h4>
+                                <p>Click to upload identification</p>
+                                <p class="file-name" id="adminIDName"></p>
+                                <p class="file-size" id="adminIDSize"></p>
+                                <button type="button" class="remove-file" id="adminIDRemove">Remove</button>
+                                <input type="file" id="adminIDInput" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title"><i class="fas fa-lock"></i> Account Security</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Password <span class="required">*</span></label>
+                            <div class="password-container">
+                                <input type="password" class="form-input" id="adminPassword" placeholder="Create a strong password" required>
+                                <button type="button" class="password-toggle" id="adminPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="adminPasswordError">Password must be at least 12 characters</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password <span class="required">*</span></label>
+                            <div class="password-container">
+                                <input type="password" class="form-input" id="adminConfirmPassword" placeholder="Confirm your password" required>
+                                <button type="button" class="password-toggle" id="adminConfirmPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="adminConfirmPasswordError">Passwords do not match</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Admin Access Code <span class="required">*</span></label>
+                            <input type="password" class="form-input" id="adminAccessCode" placeholder="Enter admin access code" required>
+                            <div class="error-message" id="adminAccessCodeError">Invalid access code</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-shield"></i> Request Admin Account
+                    </button>
+                </form>
+
+                <div class="login-link">
+                    Already have an account? <a href="#" id="showLoginLink3">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Login to JobMatch</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="login-options">
+                    <div class="login-option" id="userLoginOption">
+                        <i class="fas fa-user"></i>
+                        <h3>User Login</h3>
+                        <p>Login as Job Seeker or Employer</p>
+                        <button class="btn btn-primary" onclick="showUserLogin()">Login as User</button>
+                    </div>
+                    <div class="login-option" id="adminLoginOption">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Admin Login</h3>
+                        <p>System administrator access</p>
+                        <button class="btn btn-secondary" onclick="showAdminLogin()">Login as Admin</button>
+                    </div>
+                    <div class="login-option" id="guestLoginOption">
+                        <i class="fas fa-user-clock"></i>
+                        <h3>Guest Access</h3>
+                        <p>Browse without account</p>
+                        <button class="btn btn-guest" onclick="loginAsGuest()">Continue as Guest</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .login-options {
+            display: grid;
+            gap: 20px;
+        }
+
+        .login-option {
+            background: var(--light-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .login-option:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .login-option i {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .login-option h3 {
+            color: var(--dark-text);
+            margin-bottom: 10px;
+        }
+
+        .login-option p {
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+
+        .login-option .btn {
+            width: auto;
+            min-width: 150px;
+            margin: 0 auto;
+        }
+
+        /* User/Admin Login Forms */
+        .login-form {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .login-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .back-to-options {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .back-to-options:hover {
+            color: var(--secondary-color);
+        }
+    </style>
+
+    <script>
+        // Application State
+        let currentUserType = 'user';
+        let uploadedFiles = {
+            user: { profile: null, resume: null },
+            employee: { logo: null, ssm: null },
+            admin: { profile: null, idProof: null }
+        };
+
+        // User database (simulated)
+        const userDatabase = JSON.parse(localStorage.getItem('jobmatch_users') || '[]');
+        const adminDatabase = JSON.parse(localStorage.getItem('jobmatch_admins') || '[]');
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeUserTypeSelection();
+            initializeFileUploads();
+            initializePasswordToggles();
+            initializeFormSubmissions();
+            initializeLoginLinks();
+            initializeModal();
+        });
+
+        // User Type Selection
+        function initializeUserTypeSelection() {
+            const userTypeBtns = document.querySelectorAll('.user-type-btn');
+            
+            userTypeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const userType = this.getAttribute('data-user-type');
+                    
+                    // Update active button
+                    userTypeBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update form visibility
+                    updateFormVisibility(userType);
+                    currentUserType = userType;
+                });
+            });
+        }
+
+        function updateFormVisibility(userType) {
+            // Hide all forms
+            document.querySelectorAll('.form-content').forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            // Show selected form
+            document.getElementById(userType + 'Form').classList.add('active');
+        }
+
+        // File Upload Functionality
+        function initializeFileUploads() {
+            // Job Seeker Uploads
+            setupFileUpload('jsProfileInput', 'jsProfileUpload', 'jsProfileName', 'jsProfileSize', 'jsProfilePreview', 'jsProfileRemove', 'profile', 'image');
+            setupFileUpload('jsResumeInput', 'jsResumeUpload', 'jsResumeName', 'jsResumeSize', null, 'jsResumeRemove', 'resume', 'document');
+
+            // Employer Uploads
+            setupFileUpload('empLogoInput', 'empLogoUpload', 'empLogoName', 'empLogoSize', 'empLogoPreview', 'empLogoRemove', 'logo', 'image');
+            setupFileUpload('empSSMInput', 'empSSMUpload', 'empSSMName', 'empSSMSize', null, 'empSSMRemove', 'ssm', 'document');
+
+            // Admin Uploads
+            setupFileUpload('adminProfileInput', 'adminProfileUpload', 'adminProfileName', 'adminProfileSize', 'adminProfilePreview', 'adminProfileRemove', 'profile', 'image');
+            setupFileUpload('adminIDInput', 'adminIDUpload', 'adminIDName', 'adminIDSize', null, 'adminIDRemove', 'idProof', 'document');
+        }
+
+        function setupFileUpload(inputId, uploadAreaId, nameId, sizeId, previewId, removeId, fileType, fileCategory) {
+            const input = document.getElementById(inputId);
+            const uploadArea = document.getElementById(uploadAreaId);
+            const fileName = document.getElementById(nameId);
+            const fileSize = document.getElementById(sizeId);
+            const filePreview = previewId ? document.getElementById(previewId) : null;
+            const removeBtn = document.getElementById(removeId);
+
+            uploadArea.addEventListener('click', () => input.click());
+
+            input.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    validateAndUploadFile(file, fileCategory, (isValid, message) => {
+                        if (isValid) {
+                            uploadFile(file, fileType, fileCategory);
+                        } else {
+                            showAlert('registerAlert', message, 'error');
+                            input.value = '';
+                        }
+                    });
+                }
+            });
+
+            removeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                removeUploadedFile(fileType);
+            });
+
+            function uploadFile(file, type, category) {
+                // Store file reference
+                uploadedFiles[currentUserType][type] = {
+                    file: file,
+                    category: category,
+                    url: URL.createObjectURL(file)
+                };
+
+                // Update UI
+                fileName.textContent = file.name;
+                fileSize.textContent = formatFileSize(file.size);
+                uploadArea.classList.add('has-file');
+                removeBtn.classList.add('visible');
+
+                if (filePreview && category === 'image') {
+                    filePreview.src = uploadedFiles[currentUserType][type].url;
+                    filePreview.classList.add('visible');
+                }
+
+                showAlert('registerAlert', `${type} uploaded successfully!`, 'success');
+            }
+
+            function removeUploadedFile(type) {
+                if (uploadedFiles[currentUserType][type]) {
+                    URL.revokeObjectURL(uploadedFiles[currentUserType][type].url);
+                    uploadedFiles[currentUserType][type] = null;
+                    
+                    // Reset UI
+                    fileName.textContent = '';
+                    fileSize.textContent = '';
+                    uploadArea.classList.remove('has-file');
+                    removeBtn.classList.remove('visible');
+                    
+                    if (filePreview) {
+                        filePreview.src = '';
+                        filePreview.classList.remove('visible');
+                    }
+                    
+                    input.value = '';
+                    
+                    showAlert('registerAlert', `${type} removed`, 'warning');
+                }
+            }
+        }
+
+        function validateAndUploadFile(file, category, callback) {
+            const maxSize = category === 'image' ? 5 * 1024 * 1024 : 10 * 1024 * 1024; // 5MB for images, 10MB for docs
+            const imageTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+            const docTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+
+            if (file.size > maxSize) {
+                callback(false, `File size must be less than ${formatFileSize(maxSize)}`);
+                return;
+            }
+
+            if (category === 'image' && !imageTypes.includes(file.type)) {
+                callback(false, 'Please upload JPG or PNG files only');
+                return;
+            }
+
+            if (category === 'document' && !docTypes.includes(file.type)) {
+                callback(false, 'Please upload PDF, DOC, or DOCX files only');
+                return;
+            }
+
+            callback(true, '');
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Password Toggles
+        function initializePasswordToggles() {
+            // Job Seeker
+            setupPasswordToggle('jsPasswordToggle', 'jsPassword');
+            setupPasswordToggle('jsConfirmPasswordToggle', 'jsConfirmPassword');
+
+            // Employer
+            setupPasswordToggle('empPasswordToggle', 'empPassword');
+            setupPasswordToggle('empConfirmPasswordToggle', 'empConfirmPassword');
+
+            // Admin
+            setupPasswordToggle('adminPasswordToggle', 'adminPassword');
+            setupPasswordToggle('adminConfirmPasswordToggle', 'adminConfirmPassword');
+        }
+
+        function setupPasswordToggle(toggleId, inputId) {
+            const toggle = document.getElementById(toggleId);
+            const input = document.getElementById(inputId);
+            let isVisible = false;
+
+            toggle.addEventListener('click', function() {
+                isVisible = !isVisible;
+                input.type = isVisible ? 'text' : 'password';
+                this.innerHTML = isVisible ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+            });
+        }
+
+        // Form Submissions
+        function initializeFormSubmissions() {
+            // Form submissions are handled by button onclick events
+        }
+
+        function submitForm(userType) {
+            console.log('submitForm called for:', userType);
+            
+            // Debug: List all input fields on the page
+            const allInputs = document.querySelectorAll('input[id], select[id], textarea[id]');
+            console.log('Available form fields on page:');
+            allInputs.forEach(input => {
+                console.log(' -', input.id, '(visible:', input.offsetParent !== null, ')');
+            });
+            
+            // Validate form
+            const isValid = validateForm(userType);
+            console.log('Form validation result:', isValid);
+            
+            if (!isValid) {
+                console.log('Form validation failed, stopping submission');
+                showAlert('registerAlert', 'Please fill in all required fields correctly.', 'error');
+                return;
+            }
+
+            // Get form data
+            const formData = getFormData(userType);
+            console.log('Form data collected:', formData);
+
+            showAlert('registerAlert', 'Processing your registration...', 'success');
+
+            // Send data to server
+            saveUserToDatabase(userType, formData)
+            .then(result => {
+                console.log('Registration result:', result);
+                if (result && result.success) {
+                    showAlert('registerAlert', 'Registration successful! Redirecting to login...', 'success');
+                    resetForm(userType);
+                    // Hide registration and show login modal after 1 second
+                    setTimeout(() => {
+                        const registrationContainer = document.querySelector('.registration-container');
+                        if (registrationContainer) registrationContainer.style.display = 'none';
+                        showLoginModal();
+                    }, 1000);
+                } else {
+                    const msg = (result && result.message) ? result.message : 'Registration failed. Please try again.';
+                    showAlert('registerAlert', msg, 'error');
+                }
+            })
+            .catch(err => {
+                console.error('Catch error:', err);
+                showAlert('registerAlert', 'Registration failed: ' + err.message, 'error');
+            });
+        }
+
+        function saveUserToDatabase(userType, formData) {
+            // Prepare data for server
+            const fd = new FormData();
+            fd.append('name', formData.name || '');
+            fd.append('email', formData.email || '');
+            
+            // grab password from the corresponding form field (not stored in formData for security)
+            const passwordId = userType === 'user' ? 'jsPassword' : userType === 'employee' ? 'empPassword' : 'adminPassword';
+            const passwordField = document.getElementById(passwordId);
+            const passwordValue = passwordField ? passwordField.value : '';
+            fd.append('password', passwordValue || '');
+            
+            // map user types to values expected by register.php
+            const mappedType = userType === 'user' ? 'user' : (userType === 'employee' ? 'employee' : 'admin');
+            fd.append('user_type', mappedType);
+            if (formData.disability) fd.append('disability', formData.disability);
+
+            // Attach files if present
+            const filesForType = uploadedFiles[userType] || {};
+            if (filesForType.profile && filesForType.profile.file) fd.append('profile', filesForType.profile.file);
+            if (filesForType.resume && filesForType.resume.file) fd.append('resume', filesForType.resume.file);
+            if (filesForType.logo && filesForType.logo.file) fd.append('logo', filesForType.logo.file);
+            if (filesForType.ssm && filesForType.ssm.file) fd.append('ssm', filesForType.ssm.file);
+            if (filesForType.idProof && filesForType.idProof.file) fd.append('id_proof', filesForType.idProof.file);
+
+            fetch('http://localhost:5000/register', {
+                method: 'POST',
+                body: fd,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => response.json().then(data => ({ ok: response.ok, data })).catch(() => ({ ok: response.ok, data: null })))
+            .then(({ ok, data }) => {
+                if (data && data.success) return { success: true, message: data.message || 'Registration successful' };
+                const msg = data && data.message ? data.message : 'Registration failed. Please try again.';
+                return { success: false, message: msg };
+            })
+            .catch(err => {
+                console.error('Registration error:', err);
+                return { success: false, message: err.message };
+            });
+        }
+
+        function validateForm(userType) {
+            let isValid = true;
+
+            // Build field IDs
+            const fieldIds = {
+                user: { name: 'jsName', email: 'jsEmail', password: 'jsPassword', confirmPassword: 'jsConfirmPassword' },
+                employee: { name: 'empContactName', email: 'empEmail', password: 'empPassword', confirmPassword: 'empConfirmPassword' },
+                admin: { name: 'adminName', email: 'adminEmail', password: 'adminPassword', confirmPassword: 'adminConfirmPassword' }
+            };
+
+            const ids = fieldIds[userType];
+            if (!ids) {
+                console.error('Invalid user type:', userType);
+                return false;
+            }
+
+            // Get fields
+            const nameField = document.getElementById(ids.name);
+            const emailField = document.getElementById(ids.email);
+            const passwordField = document.getElementById(ids.password);
+            const confirmPasswordField = document.getElementById(ids.confirmPassword);
+
+            // Validate all required fields exist
+            if (!nameField) {
+                console.error('Name field not found:', ids.name);
+                showAlert('registerAlert', 'Form error: Name field not found', 'error');
+                return false;
+            }
+            if (!emailField) {
+                console.error('Email field not found:', ids.email);
+                showAlert('registerAlert', 'Form error: Email field not found', 'error');
+                return false;
+            }
+            if (!passwordField) {
+                console.error('Password field not found:', ids.password);
+                showAlert('registerAlert', 'Form error: Password field not found', 'error');
+                return false;
+            }
+            if (!confirmPasswordField) {
+                console.error('Confirm password field not found:', ids.confirmPassword);
+                showAlert('registerAlert', 'Form error: Confirm password field not found', 'error');
+                return false;
+            }
+
+            // Name validation
+            if (!nameField.value.trim()) {
+                let errorId = userType + 'NameError';
+                if (userType === 'employer') {
+                    errorId = 'empContactNameError';
+                }
+                showError(nameField, errorId, 'Please enter your full name');
+                isValid = false;
+            } else {
+                let errorId = userType + 'NameError';
+                if (userType === 'employer') {
+                    errorId = 'empContactNameError';
+                }
+                clearError(nameField, errorId);
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailField.value.trim() || !emailRegex.test(emailField.value)) {
+                showError(emailField, userType + 'EmailError', 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                clearError(emailField, userType + 'EmailError');
+            }
+
+            // Check if email already exists
+            const allUsers = [...userDatabase, ...adminDatabase];
+            if (allUsers.some(user => user.email === emailField.value.trim())) {
+                showError(emailField, userType + 'EmailError', 'Email already registered');
+                isValid = false;
+            }
+
+            // Password validation
+            if (userType === 'admin' && passwordField.value.length < 12) {
+                showError(passwordField, userType + 'PasswordError', 'Password must be at least 12 characters for admin accounts');
+                isValid = false;
+            } else if (passwordField.value.length < 8) {
+                showError(passwordField, userType + 'PasswordError', 'Password must be at least 8 characters');
+                isValid = false;
+            } else {
+                clearError(passwordField, userType + 'PasswordError');
+            }
+
+            // Confirm password validation
+            if (confirmPasswordField.value !== passwordField.value) {
+                showError(confirmPasswordField, userType + 'ConfirmPasswordError', 'Passwords do not match');
+                isValid = false;
+            } else {
+                clearError(confirmPasswordField, userType + 'ConfirmPasswordError');
+            }
+
+            // User-specific validations
+            if (userType === 'user') {
+                const icField = document.getElementById('jsIC');
+                const disabilityField = document.getElementById('jsDisability');
+
+                // IC validation
+                const icRegex = /^\d{6}-\d{2}-\d{4}$|^\d{12}$/;
+                if (!icField.value.trim() || !icRegex.test(icField.value)) {
+                    showError(icField, 'jsICError', 'Please enter a valid IC number (format: 901231-01-1234 or 901231011234)');
+                    isValid = false;
+                } else {
+                    clearError(icField, 'jsICError');
+                }
+
+                // Disability validation
+                if (!disabilityField.value) {
+                    showError(disabilityField, 'jsDisabilityError', 'Please select a disability type');
+                    isValid = false;
+                } else {
+                    clearError(disabilityField, 'jsDisabilityError');
+                }
+
+
+            }
+
+            if (userType === 'employee') {
+                const ssmField = document.getElementById('empSSM');
+
+                // SSM validation
+                if (!ssmField.value.trim()) {
+                    showError(ssmField, 'empSSMError', 'Please enter SSM number');
+                    isValid = false;
+                } else {
+                    clearError(ssmField, 'empSSMError');
+                }
+
+
+            }
+
+            if (userType === 'admin') {
+                const icField = document.getElementById('adminIC');
+                const phoneField = document.getElementById('adminPhone');
+                const departmentField = document.getElementById('adminDepartment');
+                const accessCodeField = document.getElementById('adminAccessCode');
+                
+                // IC validation
+                const icRegex = /^\d{6}-\d{2}-\d{4}$|^\d{12}$/;
+                if (!icField || !icField.value.trim() || !icRegex.test(icField.value)) {
+                    if (icField) {
+                        showError(icField, 'adminICError', 'Please enter a valid IC number');
+                        isValid = false;
+                    }
+                } else {
+                    clearError(icField, 'adminICError');
+                }
+
+                // Phone validation
+                const phoneRegex = /^\d{3}-\d{7,8}$|^\d{10,11}$/;
+                if (!phoneField || !phoneField.value.trim() || !phoneRegex.test(phoneField.value)) {
+                    if (phoneField) {
+                        showError(phoneField, 'adminPhoneError', 'Please enter a valid phone number');
+                        isValid = false;
+                    }
+                } else {
+                    clearError(phoneField, 'adminPhoneError');
+                }
+
+                // Department validation
+                if (!departmentField || !departmentField.value) {
+                    if (departmentField) {
+                        showError(departmentField, 'adminDepartmentError', 'Please select a department');
+                        isValid = false;
+                    }
+                } else {
+                    clearError(departmentField, 'adminDepartmentError');
+                }
+                
+                // Access code validation
+                if (!accessCodeField || accessCodeField.value !== 'ADMIN2024') {
+                    if (accessCodeField) {
+                        showError(accessCodeField, 'adminAccessCodeError', 'Invalid admin access code');
+                        isValid = false;
+                    }
+                } else {
+                    clearError(accessCodeField, 'adminAccessCodeError');
+                }
+            }
+
+            return isValid;
+        }
+
+        function showError(field, errorId, message) {
+            field.classList.add('error');
+            const errorElement = document.getElementById(errorId);
+            if (errorElement) {
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+        }
+
+        function clearError(field, errorId) {
+            field.classList.remove('error');
+            const errorElement = document.getElementById(errorId);
+            if (errorElement) {
+                errorElement.style.display = 'none';
+            }
+        }
+
+        function getFormData(userType) {
+            const formData = {
+                userType: userType,
+                timestamp: new Date().toISOString()
+            };
+
+            // Add common fields
+            // For employer, the name field is empContactName, not empName
+            let nameFieldId = userType + 'Name';
+            if (userType === 'employer') {
+                nameFieldId = 'empContactName';
+            }
+            const nameField = document.getElementById(nameFieldId);
+            formData.name = nameField ? nameField.value : '';
+            
+            const emailField = document.getElementById(userType + 'Email');
+            formData.email = emailField ? emailField.value : '';
+            
+            const phoneField = document.getElementById(userType + 'Phone');
+            formData.phone = phoneField ? phoneField.value : '';
+
+            // Add user-specific fields
+            switch(userType) {
+                case 'user':
+                    formData.ic = document.getElementById('jsIC').value;
+                    formData.disability = document.getElementById('jsDisability').value;
+                    formData.certNo = document.getElementById('jsCertNo').value;
+                    formData.accommodations = document.getElementById('jsAccommodations').value;
+                    formData.hasProfilePhoto = !!uploadedFiles.user.profile;
+                    formData.hasResume = !!uploadedFiles.user.resume;
+                    break;
+                case 'employee':
+                    formData.companyName = document.getElementById('empCompanyName').value;
+                    formData.contactName = document.getElementById('empContactName').value;
+                    formData.ssm = document.getElementById('empSSM').value;
+                    formData.hasLogo = !!uploadedFiles.employee.logo;
+                    formData.hasSSMCert = !!uploadedFiles.employee.ssm;
+                    break;
+                case 'admin':
+                    formData.ic = document.getElementById('adminIC').value;
+                    formData.department = document.getElementById('adminDepartment').value;
+                    formData.hasProfilePhoto = !!uploadedFiles.admin.profile;
+                    formData.hasIDProof = !!uploadedFiles.admin.idProof;
+                    break;
+            }
+
+            return formData;
+        }
+
+        function resetForm(userType) {
+            // Reset form fields
+            document.getElementById(userType + 'RegistrationForm').reset();
+            
+            // Reset file uploads
+            Object.keys(uploadedFiles[userType]).forEach(key => {
+                uploadedFiles[userType][key] = null;
+            });
+            
+            // Reset UI for file uploads
+            const uploadAreas = document.querySelectorAll(`#${userType}Form .upload-area`);
+            uploadAreas.forEach(area => {
+                area.classList.remove('has-file');
+                const nameElement = area.querySelector('.file-name');
+                const sizeElement = area.querySelector('.file-size');
+                const previewElement = area.querySelector('.file-preview');
+                const removeBtn = area.querySelector('.remove-file');
+                
+                if (nameElement) nameElement.textContent = '';
+                if (sizeElement) sizeElement.textContent = '';
+                if (previewElement) {
+                    previewElement.src = '';
+                    previewElement.classList.remove('visible');
+                }
+                if (removeBtn) removeBtn.classList.remove('visible');
+            });
+            
+            // Clear errors
+            document.querySelectorAll(`#${userType}Form .error`).forEach(el => {
+                el.classList.remove('error');
+            });
+            document.querySelectorAll(`#${userType}Form .error-message`).forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+
+        // Login Modal Functions
+        function initializeModal() {
+            const modal = document.getElementById('loginModal');
+            const closeBtn = document.querySelector('.modal-close');
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    hideLoginModal();
+                }
+            });
+            
+            // Close modal when clicking close button
+            closeBtn.addEventListener('click', hideLoginModal);
+        }
+
+        function showLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.style.display = 'flex';
+        }
+
+        function hideLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.style.display = 'none';
+        }
+
+        function showUserLogin() {
+            // Create user login form dynamically
+            const modalBody = document.querySelector('.modal-body');
+            modalBody.innerHTML = `
+                <button class="back-to-options" onclick="showLoginOptions()">
+                    <i class="fas fa-arrow-left"></i> Back to Options
+                </button>
+                <div class="login-form active">
+                    <h3><i class="fas fa-user"></i> User Login</h3>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" id="userLoginEmail" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="password-container">
+                            <input type="password" class="form-input" id="userLoginPassword" placeholder="Enter your password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('userLoginPassword', this)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="remember-forgot">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberUser">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button class="btn btn-primary" onclick="loginAsUser()">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+                    <button class="btn btn-secondary" onclick="showLoginOptions()">
+                        <i class="fas fa-user-plus"></i> Create New Account
+                    </button>
+                </div>
+            `;
+        }
+
+        function showAdminLogin() {
+            // Create admin login form dynamically
+            const modalBody = document.querySelector('.modal-body');
+            modalBody.innerHTML = `
+                <button class="back-to-options" onclick="showLoginOptions()">
+                    <i class="fas fa-arrow-left"></i> Back to Options
+                </button>
+                <div class="login-form active">
+                    <h3><i class="fas fa-user-shield"></i> Admin Login</h3>
+                    <div class="form-group">
+                        <label class="form-label">Admin Email</label>
+                        <input type="email" class="form-input" id="adminLoginEmail" placeholder="Enter admin email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="password-container">
+                            <input type="password" class="form-input" id="adminLoginPassword" placeholder="Enter admin password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('adminLoginPassword', this)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Admin Access Code</label>
+                        <input type="password" class="form-input" id="adminLoginCode" placeholder="Enter access code">
+                    </div>
+                    <button class="btn btn-primary" onclick="loginAsAdmin()">
+                        <i class="fas fa-sign-in-alt"></i> Login as Admin
+                    </button>
+                </div>
+            `;
+        }
+
+        function showLoginOptions() {
+            // Restore original login options
+            const modalBody = document.querySelector('.modal-body');
+            modalBody.innerHTML = `
+                <div class="login-options">
+                    <div class="login-option" id="userLoginOption">
+                        <i class="fas fa-user"></i>
+                        <h3>User Login</h3>
+                        <p>Login as Job Seeker or Employer</p>
+                        <button class="btn btn-primary" onclick="showUserLogin()">Login as User</button>
+                    </div>
+                    <div class="login-option" id="adminLoginOption">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Admin Login</h3>
+                        <p>System administrator access</p>
+                        <button class="btn btn-secondary" onclick="showAdminLogin()">Login as Admin</button>
+                    </div>
+                    <div class="login-option" id="guestLoginOption">
+                        <i class="fas fa-user-clock"></i>
+                        <h3>Guest Access</h3>
+                        <p>Browse without account</p>
+                        <button class="btn btn-guest" onclick="loginAsGuest()">Continue as Guest</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Login Functions
+        function loginAsUser() {
+            const email = document.getElementById('userLoginEmail').value;
+            const password = document.getElementById('userLoginPassword').value;
+            const remember = document.getElementById('rememberUser')?.checked;
+
+            // Validate inputs
+            if (!email || !password) {
+                alert('Please enter both email and password.');
+                return;
+            }
+
+            // Send login request to PHP backend
+            const formData = new FormData();
+            formData.append('email', email);
+            formData.append('password', password);
+
+            fetch('http://localhost:5000/login', {
+                method: 'POST',
+                body: formData,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => response.json().catch(() => ({ success: false, message: 'Invalid response from server' })))
+            .then(data => {
+                if (data && data.success) {
+                    alert('Login successful!');
+                    window.location.href = 'website.html';
+                } else {
+                    alert(data && data.message ? data.message : 'Invalid email or password.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred during login. Please try again.');
+            });
+        }
+
+        function loginAsAdmin() {
+            const email = document.getElementById('adminLoginEmail').value;
+            const password = document.getElementById('adminLoginPassword').value;
+            const accessCode = document.getElementById('adminLoginCode').value;
+
+            // Validate inputs
+            if (!email || !password || !accessCode) {
+                alert('Please enter email, password, and access code.');
+                return;
+            }
+
+            // Send login request to PHP backend (AJAX JSON)
+            const formData = new FormData();
+            formData.append('email', email);
+            formData.append('password', password);
+            formData.append('access_code', accessCode);
+
+            fetch('http://localhost:5000/login', {
+                method: 'POST',
+                body: formData,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(response => response.json().catch(() => ({ success: false, message: 'Invalid response from server' })))
+            .then(data => {
+                if (data && data.success) {
+                    alert('Admin login successful!');
+                    window.location.href = 'admin.html';
+                } else {
+                    alert(data && data.message ? data.message : 'Invalid email, password, or access code.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred during login. Please try again.');
+            });
+        }
+
+        function loginAsGuest() {
+            // Create guest session
+            const guestUser = {
+                id: 'guest_' + Date.now(),
+                name: 'Guest User',
+                email: 'guest@jobmatch.com',
+                userType: 'guest',
+                createdAt: new Date().toISOString()
+            };
+            
+            sessionStorage.setItem('currentUser', JSON.stringify(guestUser));
+
+            alert('Welcome as Guest! Redirecting to website...');
+            hideLoginModal();
+            // Redirect guest to main website
+            window.location.href = 'website.html';
+        }
+
+        function togglePassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            const isVisible = input.type === 'password';
+            input.type = isVisible ? 'text' : 'password';
+            button.innerHTML = isVisible ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+        }
+
+        // Login Links
+        function initializeLoginLinks() {
+            document.querySelectorAll('#showLoginLink, #showLoginLink2, #showLoginLink3').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showLoginModal();
+                });
+            });
+        }
+
+        // Alert Function
+        function showAlert(alertId, message, type) {
+            const alert = document.getElementById(alertId);
+            alert.textContent = message;
+            alert.className = `alert alert-${type}`;
+            alert.style.display = 'block';
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        // Format IC number as user types
+        document.getElementById('jsIC')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 6) {
+                value = value.substring(0, 6) + '-' + value.substring(6);
+            }
+            if (value.length > 9) {
+                value = value.substring(0, 9) + '-' + value.substring(9, 13);
+            }
+            
+            e.target.value = value;
+        });
+
+        document.getElementById('adminIC')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 6) {
+                value = value.substring(0, 6) + '-' + value.substring(6);
+            }
+            if (value.length > 9) {
+                value = value.substring(0, 9) + '-' + value.substring(9, 13);
+            }
+            
+            e.target.value = value;
+        });
+
+        // Format phone number
+        document.querySelectorAll('input[type="tel"]').forEach(input => {
+            input.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                
+                if (value.length > 3) {
+                    value = value.substring(0, 3) + '-' + value.substring(3);
+                }
+                if (value.length > 7) {
+                    value = value.substring(0, 7) + '-' + value.substring(7, 11);
+                }
+                
+                e.target.value = value;
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
